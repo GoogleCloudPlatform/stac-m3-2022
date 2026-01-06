@@ -103,7 +103,7 @@ class LoopList(list):
 def gsutil(src: str, dest: str) -> CompletedProcess:
     """Wrap gsutil with logging and output handling."""
     logger.info('copying %s to %s', src, dest)
-    cmd = ('gsutil', '-m', 'cp', '-nr', src, dest)
+    cmd = ('gcloud', 'storage', 'cp', '--no-clobber', '--recursive', src, dest)
     logger.debug('running %s', ' '.join(cmd))
     p = run(cmd, stdout=PIPE, stderr=STDOUT, check=True)
     logger.debug('%s -> %s:', src, dest)
